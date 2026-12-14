@@ -1,0 +1,52 @@
+# Stairway to Hogwarts
+
+A walkable 3D space in Unity, inspired by the moving staircases of a magic school castle.
+You walk through a dark entrance hall into a stair tower and try to reach the goal room.
+Some staircases rotate, so you have to find the right way up.
+
+## Authors
+- Catharina Ahrens
+- _(add team members)_
+
+## Unity version
+Unity 6 (6000.7.0f1), URP, build target: Web (WebGL)
+
+## Locomotion
+_(to do: 2–3 lines why we chose this)_
+First-person walking with keyboard and mouse.
+
+## Interaction
+_(to do: chosen verb and how it works)_
+
+## Interface
+_(to do: interface elements and what they show)_
+
+## Controls
+| Action | Key |
+|---|---|
+| Move | W A S D or arrow keys |
+| Look around | Mouse |
+| Release the cursor | Esc |
+
+## Credits
+All structural pieces (floors, walls, door openings, stairs, railings, landings) and all
+decoration not listed below are our own work, built from Unity primitives and our own scripts.
+
+| Asset | Used for | Source | License |
+|---|---|---|---|
+| Textures Tiles026, Tiles028, Tiles074, Tiles089, Tiles143, Travertine002, Bricks066, Bricks112B, Bricks113A, Rock016 | Floors, walls, fire pedestals | ambientCG | CC0 |
+| Large Castle Door | Door to the stair tower | Poly Haven | CC0 |
+| Mystic Monk Statue by vs431337 | Statues in the entrance hall | Sketchfab | Sketchfab Standard |
+| Lamp 15 by Prince Obrymec | Wall lamps in the stair tower | Sketchfab | Sketchfab Standard |
+| 20 paintings (public domain) | Portrait wall in the stair tower | The Metropolitan Museum of Art, Open Access | CC0 |
+| Font Cardo by David J. Perry | Signpost texts | Google Fonts | SIL Open Font License |
+
+3D models were reduced in polygon count and texture size for the web build.
+
+## Use of generative AI
+We used Claude (by Anthropic) to plan the floor-plan sketches, explain the Unity setup,
+write helper and editor scripts (in `Assets/Scripts`), and convert and optimise the 3D models.
+
+## Links
+- Web build: _(to do)_
+- Repository: _(to do)_

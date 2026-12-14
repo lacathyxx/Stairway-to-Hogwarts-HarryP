@@ -17,45 +17,56 @@ public class StairBuilder : MonoBehaviour
     public int barEveryNSteps = 1;
     public int railingSkipBottom = 2;
     public int railingSkipTop = 2;
+    public float bottomFlat = 0f;
+    public float topFlat = 0f;
 
     [ContextMenu("Build Stairs")]
-    void BuildStairs()
+    public void BuildStairs()
     {
 #if UNITY_EDITOR
         for (int i = transform.childCount - 1; i >= 0; i--)
             Undo.DestroyObjectImmediate(transform.GetChild(i).gameObject);
 
+        float zs = bottomFlat;
+        float run = Mathf.Max(0.5f, totalRun - bottomFlat - topFlat);
         float h = totalRise / stepCount;
-        float d = totalRun / stepCount;
+        float d = run / stepCount;
 
         for (int i = 0; i < stepCount; i++)
         {
             var step = CreatePart($"Step_{i}", material);
             step.transform.localScale = new Vector3(width, h, d);
-            step.transform.localPosition = new Vector3(width / 2f, h * i + h / 2f, d * i + d / 2f);
+            step.transform.localPosition = new Vector3(width / 2f, h * i + h / 2f, zs + d * i + d / 2f);
         }
 
-        float length = Mathf.Sqrt(totalRise * totalRise + totalRun * totalRun);
-        float angle = Mathf.Atan2(totalRise, totalRun) * Mathf.Rad2Deg;
-        float surfaceY = totalRise / 2f + h / 2f;
+        float length = Mathf.Sqrt(totalRise * totalRise + run * run);
+        float angle = Mathf.Atan2(totalRise, run) * Mathf.Rad2Deg;
+        float surfaceY = totalRise / 2f;
 
         var ramp = new GameObject("RampCollider");
         Undo.RegisterCreatedObjectUndo(ramp, "Build Stairs");
         ramp.transform.SetParent(transform, false);
-        ramp.transform.localPosition = new Vector3(width / 2f, surfaceY, totalRun / 2f);
+        ramp.transform.localPosition = new Vector3(width / 2f, surfaceY, zs + run / 2f);
         ramp.transform.localRotation = Quaternion.Euler(-angle, 0, 0);
         ramp.AddComponent<BoxCollider>().size = new Vector3(width, 0.05f, length);
+
+        float topStart = zs + run - 0.1f;
+        float topEnd = totalRun + 0.6f;
+        AddLanding("TopLanding", new Vector3(width / 2f, totalRise - 0.025f, (topStart + topEnd) / 2f), topEnd - topStart);
+        float bottomStart = -0.6f;
+        float bottomEnd = zs + 0.1f;
+        AddLanding("BottomLanding", new Vector3(width / 2f, -0.025f, (bottomStart + bottomEnd) / 2f), bottomEnd - bottomStart);
 
         if (addRailing)
         {
             Material rm = railingMaterial ? railingMaterial : material;
             int first = Mathf.Clamp(railingSkipBottom, 0, stepCount - 1);
             int last = Mathf.Clamp(stepCount - railingSkipTop, first + 1, stepCount);
-            float z0 = d * first;
-            float z1 = d * last;
+            float z0 = zs + d * first;
+            float z1 = zs + d * last;
             float zMid = (z0 + z1) / 2f;
             float segLength = (z1 - z0) / Mathf.Cos(angle * Mathf.Deg2Rad);
-            float yMid = h / 2f + totalRise / totalRun * zMid;
+            float yMid = h / 2f + totalRise / run * (zMid - zs);
 
             foreach (float x in new[] { 0.05f, width - 0.05f })
             {
@@ -67,7 +78,7 @@ public class StairBuilder : MonoBehaviour
                 for (int i = first; i < last; i += Mathf.Max(1, barEveryNSteps))
                 {
                     var bar = CreatePart("Bar", rm);
-                    bar.transform.localPosition = new Vector3(x, h * (i + 1) + railingHeight / 2f, d * i + d / 2f);
+                    bar.transform.localPosition = new Vector3(x, h * (i + 1) + railingHeight / 2f, zs + d * i + d / 2f);
                     bar.transform.localScale = new Vector3(0.05f, railingHeight, 0.05f);
                 }
 
@@ -83,6 +94,15 @@ public class StairBuilder : MonoBehaviour
     }
 
 #if UNITY_EDITOR
+    void AddLanding(string partName, Vector3 localPos, float length)
+    {
+        var landing = new GameObject(partName);
+        Undo.RegisterCreatedObjectUndo(landing, "Build Stairs");
+        landing.transform.SetParent(transform, false);
+        landing.transform.localPosition = localPos;
+        landing.AddComponent<BoxCollider>().size = new Vector3(width, 0.05f, length);
+    }
+
     GameObject CreatePart(string partName, Material mat)
     {
         var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
