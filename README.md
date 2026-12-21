@@ -40,12 +40,16 @@ decoration not listed below are our own work, built from Unity primitives and ou
 | Lamp 15 by Prince Obrymec | Wall lamps in the stair tower | Sketchfab | Sketchfab Standard |
 | 20 paintings (public domain) | Portrait wall in the stair tower | The Metropolitan Museum of Art, Open Access | CC0 |
 | Font Cardo by David J. Perry | Signpost texts | Google Fonts | SIL Open Font License |
+| Rock/Metal Slide by Hansjörg Malthaner | Sound of the turning staircases, played at a lower pitch | OpenGameArt, [opengameart.org/users/varkalandar](http://opengameart.org/users/varkalandar) | CC-BY 4.0 |
+| Mechanical Sounds by Brian MacIntosh (clank1) | Lever sound | OpenGameArt, [opengameart.org/node/118336](https://opengameart.org/node/118336) | CC0 |
 
 3D models were reduced in polygon count and texture size for the web build.
 
 ## Use of generative AI
 We used Claude (by Anthropic) to plan the floor-plan sketches, explain the Unity setup,
 write helper and editor scripts (in `Assets/Scripts`), and convert and optimise the 3D models.
+It also helped us build and test the lever interaction for the moving stairs and find the
+free sound effects listed in the credits.
 
 ## Links
 - Web build: _(to do)_
