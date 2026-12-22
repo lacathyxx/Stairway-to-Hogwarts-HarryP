@@ -2,7 +2,8 @@
 
 A walkable 3D space in Unity, inspired by the moving staircases of a magic school castle.
 You walk through a dark entrance hall into a stair tower and try to reach the goal room.
-Some staircases rotate, so you have to find the right way up.
+Two staircases turn on their own every few seconds and carry you along if you stay on them,
+so you have to time your way up.
 
 ## Authors
 - Catharina Ahrens
@@ -17,7 +18,9 @@ each landing carries your momentum into the next jump. Keep moving to build spee
 strafe in the air to steer, and release Space to return to walking on landing.
 
 ## Interaction
-_(to do: chosen verb and how it works)_
+The verb is open. Look at a door and press E or click to open it. Some doors are locked: they
+rattle, a latch sound plays and a short message tells you why. The door to the trophy room on
+the top floor swings open, and reaching it is the goal.
 
 ## Interface
 _(to do: interface elements and what they show)_
@@ -28,6 +31,7 @@ _(to do: interface elements and what they show)_
 | Move / air strafe | W A S D |
 | Jump / bunny hop | Tap / hold Space |
 | Look around | Mouse |
+| Open a door | E or left click |
 | Release the cursor | Esc |
 
 ## Credits
@@ -43,14 +47,14 @@ decoration not listed below are our own work, built from Unity primitives and ou
 | 20 paintings (public domain) | Portrait wall in the stair tower | The Metropolitan Museum of Art, Open Access | CC0 |
 | Font Cardo by David J. Perry | Signpost texts | Google Fonts | SIL Open Font License |
 | Rock/Metal Slide by Hansjörg Malthaner | Sound of the turning staircases, played at a lower pitch | OpenGameArt, [opengameart.org/users/varkalandar](http://opengameart.org/users/varkalandar) | CC-BY 4.0 |
-| Mechanical Sounds by Brian MacIntosh (clank1) | Lever sound | OpenGameArt, [opengameart.org/node/118336](https://opengameart.org/node/118336) | CC0 |
+| Mechanical Sounds by Brian MacIntosh (clank1) | Door latch sound | OpenGameArt, [opengameart.org/node/118336](https://opengameart.org/node/118336) | CC0 |
 
 3D models were reduced in polygon count and texture size for the web build.
 
 ## Use of generative AI
 We used Claude (by Anthropic) to plan the floor-plan sketches, explain the Unity setup,
 write helper and editor scripts (in `Assets/Scripts`), and convert and optimise the 3D models.
-It also helped us build and test the lever interaction for the moving stairs and find the
+It also helped us build and test the turning staircases and the door interaction and find the
 free sound effects listed in the credits.
 
 ## Links

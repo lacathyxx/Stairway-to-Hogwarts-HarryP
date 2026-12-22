@@ -9,7 +9,8 @@ public class PlayerInteractor : MonoBehaviour
     CharacterController controller;
     Transform ground;
 
-    public Lever Target { get; private set; }
+    public Door Target { get; private set; }
+    public RotatingStair Ride => ground ? ground.GetComponentInParent<RotatingStair>() : null;
 
     void Start()
     {
@@ -21,7 +22,7 @@ public class PlayerInteractor : MonoBehaviour
         Target = null;
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Collide))
-            Target = hit.collider.GetComponentInParent<Lever>();
+            Target = hit.collider.GetComponentInParent<Door>();
 
         if (!controller.isGrounded) ground = null;
 
@@ -30,7 +31,7 @@ public class PlayerInteractor : MonoBehaviour
         bool pressed = (keyboard != null && keyboard.eKey.wasPressedThisFrame)
                     || (mouse != null && mouse.leftButton.wasPressedThisFrame);
 
-        if (Target != null && pressed) Target.Activate(this);
+        if (Target != null && pressed) Target.Open();
     }
 
     void OnControllerColliderHit(ControllerColliderHit hit)
@@ -41,5 +42,11 @@ public class PlayerInteractor : MonoBehaviour
     public bool IsStandingOn(Transform root)
     {
         return ground != null && ground.IsChildOf(root);
+    }
+
+    public void Carry(Vector3 pivot, Quaternion turn)
+    {
+        transform.SetPositionAndRotation(pivot + turn * (transform.position - pivot), turn * transform.rotation);
+        Physics.SyncTransforms();
     }
 }
