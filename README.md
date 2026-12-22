@@ -16,11 +16,13 @@ Unity 6 (6000.7.0f1), URP, build target: Web (WebGL)
 First-person walking gives you precise control on narrow stairs. Hold Space to bunny hop:
 each landing carries your momentum into the next jump. Keep moving to build speed,
 strafe in the air to steer, and release Space to return to walking on landing.
+If you ever fall out of the castle, you are put back at the entrance or in the trophy room,
+whichever is closer to where you last stood.
 
 ## Interaction
 The verb is open. Look at a door and press E or click to open it. Some doors are locked: they
 rattle, a latch sound plays and a short message tells you why. The door to the trophy room on
-the top floor swings open, and reaching it is the goal.
+the top floor swings open, and reaching the trophy room behind it is the goal.
 
 ## Interface
 _(to do: interface elements and what they show)_
@@ -35,8 +37,9 @@ _(to do: interface elements and what they show)_
 | Release the cursor | Esc |
 
 ## Credits
-All structural pieces (floors, walls, doors, stairs, railings, landings) and all
-decoration not listed below are our own work, built from Unity primitives and our own scripts.
+All structural pieces (floors, walls, windows, corner pillars, doors, stairs, railings, landings),
+the display cases and trophies, and all decoration not listed below are our own work, built from
+Unity primitives and our own scripts.
 
 | Asset | Used for | Source | License |
 |---|---|---|---|

@@ -60,6 +60,13 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void ResetMotion()
+    {
+        horizontalVelocity = Vector3.zero;
+        verticalVelocity = 0f;
+        jumping = false;
+    }
+
     void Move(Vector3 direction, bool wantsJump, float dt)
     {
         if (controller.isGrounded && verticalVelocity <= 0f)
