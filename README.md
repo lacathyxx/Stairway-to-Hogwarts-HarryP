@@ -35,13 +35,12 @@ _(to do: interface elements and what they show)_
 | Release the cursor | Esc |
 
 ## Credits
-All structural pieces (floors, walls, door openings, stairs, railings, landings) and all
+All structural pieces (floors, walls, doors, stairs, railings, landings) and all
 decoration not listed below are our own work, built from Unity primitives and our own scripts.
 
 | Asset | Used for | Source | License |
 |---|---|---|---|
 | Textures Tiles026, Tiles028, Tiles074, Tiles089, Tiles143, Travertine002, Bricks066, Bricks112B, Bricks113A, Rock016 | Floors, walls, fire pedestals | ambientCG | CC0 |
-| Large Castle Door | Door to the stair tower | Poly Haven | CC0 |
 | Mystic Monk Statue by vs431337 | Statues in the entrance hall | Sketchfab | Sketchfab Standard |
 | Lamp 15 by Prince Obrymec | Wall lamps in the stair tower | Sketchfab | Sketchfab Standard |
 | 20 paintings (public domain) | Portrait wall in the stair tower | The Metropolitan Museum of Art, Open Access | CC0 |

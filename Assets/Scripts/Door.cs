@@ -4,6 +4,7 @@ using UnityEngine;
 public class Door : MonoBehaviour
 {
     public Transform leaf;
+    public Transform secondLeaf;
     public float openAngle = 100f;
     public float openDuration = 1.2f;
     public bool locked;
@@ -38,11 +39,15 @@ public class Door : MonoBehaviour
         busy = true;
         Quaternion from = leaf.localRotation;
         Quaternion to = from * Quaternion.Euler(0f, openAngle, 0f);
+        Quaternion from2 = secondLeaf ? secondLeaf.localRotation : Quaternion.identity;
+        Quaternion to2 = from2 * Quaternion.Euler(0f, -openAngle, 0f);
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / openDuration;
-            leaf.localRotation = Quaternion.Slerp(from, to, Mathf.SmoothStep(0f, 1f, t));
+            float k = Mathf.SmoothStep(0f, 1f, t);
+            leaf.localRotation = Quaternion.Slerp(from, to, k);
+            if (secondLeaf) secondLeaf.localRotation = Quaternion.Slerp(from2, to2, k);
             yield return null;
         }
         busy = false;
@@ -52,14 +57,18 @@ public class Door : MonoBehaviour
     {
         busy = true;
         Quaternion rest = leaf.localRotation;
+        Quaternion rest2 = secondLeaf ? secondLeaf.localRotation : Quaternion.identity;
         float t = 0f;
         while (t < 0.4f)
         {
             t += Time.deltaTime;
-            leaf.localRotation = rest * Quaternion.Euler(0f, Mathf.Sin(t * 70f) * 1.5f, 0f);
+            float a = Mathf.Sin(t * 70f) * 1.5f;
+            leaf.localRotation = rest * Quaternion.Euler(0f, a, 0f);
+            if (secondLeaf) secondLeaf.localRotation = rest2 * Quaternion.Euler(0f, -a, 0f);
             yield return null;
         }
         leaf.localRotation = rest;
+        if (secondLeaf) secondLeaf.localRotation = rest2;
         busy = false;
     }
 }
