@@ -25,7 +25,18 @@ rattle, a latch sound plays and a short message tells you why. The door to the t
 the top floor swings open, and reaching the trophy room behind it is the goal.
 
 ## Interface
-_(to do: interface elements and what they show)_
+The interface answers two questions: where am I, and what can I do?
+- Area name, top left: the room or level you are in, for example "Entrance hall" or
+  "Stair hall, level 2". While you ride a staircase it shows which one.
+- Goal line, below it: what you are looking for. Once you reach the trophy room it shows
+  how long you took.
+- Crosshair in the middle: a small dot that grows and turns gold when you look at a door
+  you can open. The door itself lights up at the same time.
+- Prompt under the crosshair: "[E] Open door" when a door is in reach, "Click to continue"
+  when the cursor is free.
+- Messages at the bottom: what just happened, for example a locked door, a staircase that
+  starts to move or where it now leads.
+- Controls, bottom left: a short reminder of the keys.
 
 ## Controls
 | Action | Key |
@@ -35,6 +46,7 @@ _(to do: interface elements and what they show)_
 | Look around | Mouse |
 | Open a door | E or left click |
 | Release the cursor | Esc |
+| Capture the cursor again | Left click |
 
 ## Credits
 All structural pieces (floors, walls, windows, corner pillars, doors, stairs, railings, landings),

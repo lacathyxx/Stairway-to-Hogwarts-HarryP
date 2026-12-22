@@ -36,10 +36,19 @@ public class PlayerController : MonoBehaviour
         var mouse = Mouse.current;
         if (keyboard == null || mouse == null) return;
 
-        Vector2 look = mouse.delta.ReadValue() * mouseSensitivity;
-        transform.Rotate(0f, look.x, 0f);
-        pitch = Mathf.Clamp(pitch - look.y, -80f, 80f);
-        cameraTransform.localEulerAngles = new Vector3(pitch, 0f, 0f);
+        if (Cursor.lockState != CursorLockMode.Locked && mouse.leftButton.wasPressedThisFrame)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+
+        if (Cursor.lockState == CursorLockMode.Locked)
+        {
+            Vector2 look = mouse.delta.ReadValue() * mouseSensitivity;
+            transform.Rotate(0f, look.x, 0f);
+            pitch = Mathf.Clamp(pitch - look.y, -80f, 80f);
+            cameraTransform.localEulerAngles = new Vector3(pitch, 0f, 0f);
+        }
 
         Vector2 input = Vector2.zero;
         if (keyboard.wKey.isPressed) input.y += 1;

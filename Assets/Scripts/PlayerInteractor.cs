@@ -8,6 +8,7 @@ public class PlayerInteractor : MonoBehaviour
 
     CharacterController controller;
     Transform ground;
+    bool lockedLastFrame;
 
     public Door Target { get; private set; }
     public RotatingStair Ride => ground ? ground.GetComponentInParent<RotatingStair>() : null;
@@ -21,7 +22,7 @@ public class PlayerInteractor : MonoBehaviour
     {
         Target = null;
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Collide))
+        if (Physics.Raycast(ray, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Ignore))
             Target = hit.collider.GetComponentInParent<Door>();
 
         if (!controller.isGrounded) ground = null;
@@ -29,9 +30,10 @@ public class PlayerInteractor : MonoBehaviour
         var keyboard = Keyboard.current;
         var mouse = Mouse.current;
         bool pressed = (keyboard != null && keyboard.eKey.wasPressedThisFrame)
-                    || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+                    || (mouse != null && mouse.leftButton.wasPressedThisFrame && lockedLastFrame);
 
         if (Target != null && pressed) Target.Open();
+        lockedLastFrame = Cursor.lockState == CursorLockMode.Locked;
     }
 
     void OnControllerColliderHit(ControllerColliderHit hit)
