@@ -12,8 +12,9 @@ Some staircases rotate, so you have to find the right way up.
 Unity 6 (6000.7.0f1), URP, build target: Web (WebGL)
 
 ## Locomotion
-_(to do: 2–3 lines why we chose this)_
-First-person walking with keyboard and mouse.
+First-person walking gives you precise control on narrow stairs. Hold Space to bunny hop:
+each landing carries your momentum into the next jump. Keep moving to build speed,
+strafe in the air to steer, and release Space to return to walking on landing.
 
 ## Interaction
 _(to do: chosen verb and how it works)_
@@ -24,7 +25,8 @@ _(to do: interface elements and what they show)_
 ## Controls
 | Action | Key |
 |---|---|
-| Move | W A S D or arrow keys |
+| Move / air strafe | W A S D |
+| Jump / bunny hop | Tap / hold Space |
 | Look around | Mouse |
 | Release the cursor | Esc |
 
