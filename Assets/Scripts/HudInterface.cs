@@ -16,6 +16,7 @@ public class HudInterface : MonoBehaviour
     readonly List<AreaZone> zones = new List<AreaZone>();
     MaterialPropertyBlock block;
     Door highlighted;
+    RotatingStair highlightedStair;
     bool goalReached;
 
     void Start()
@@ -23,18 +24,31 @@ public class HudInterface : MonoBehaviour
         block = new MaterialPropertyBlock();
         goal.text = goalText;
         area.text = "";
+        var hotbar = new GameObject("Hotbar", typeof(RectTransform)).AddComponent<WandHud>();
+        hotbar.transform.SetParent(transform, false);
+        hotbar.Initialize(player, prompt.font);
     }
 
-    void Update()
+    void LateUpdate()
     {
         Door target = player.Target != null && !player.Target.IsOpen ? player.Target : null;
         SetHighlight(target);
 
-        crosshair.rectTransform.localScale = Vector3.one * (target ? 1.8f : 1f);
-        crosshair.color = target ? new Color(1f, 0.85f, 0.5f, 1f) : new Color(1f, 1f, 1f, 0.6f);
+        var stair = player.Stair;
+        var aimed = stair && player.Equipped && !stair.IsTurning ? stair : null;
+        if (highlightedStair != aimed)
+        {
+            if (highlightedStair) highlightedStair.Highlight(false);
+            highlightedStair = aimed;
+            if (aimed) aimed.Highlight(true);
+        }
+        crosshair.rectTransform.localScale = Vector3.one * (target || aimed ? 1.4f : 0.8f);
+        crosshair.color = target ? new Color(1f, 0.85f, 0.5f) : aimed ? WandHud.Magic : new Color(1f, 1f, 1f, 0.8f);
 
         if (Cursor.lockState != CursorLockMode.Locked) prompt.text = "Click to continue";
-        else prompt.text = target ? "[E] Open door" : "";
+        else if (target) prompt.text = "[E] Open door";
+        else if (!stair || !player.Equipped) prompt.text = "";
+        else prompt.text = stair.IsTurning ? "Staircase moving..." : "[LMB] Rotate staircase";
 
         RotatingStair ride = player.Ride;
         if (ride) area.text = ride.title;

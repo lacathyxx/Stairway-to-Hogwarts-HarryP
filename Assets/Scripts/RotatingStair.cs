@@ -13,6 +13,7 @@ public class RotatingStair : MonoBehaviour
     public string title = "The staircase";
     public Stop[] stops;
     public int startStop = 0;
+    public bool automatic;
     public float startDelay = 4f;
     public float waitTime = 7f;
     public float warningTime = 1f;
@@ -26,6 +27,7 @@ public class RotatingStair : MonoBehaviour
     int current;
     float yaw;
     Collider[] parts;
+    MeshRenderer[] rails;
 
     public bool IsTurning { get; private set; }
     public string Destination => stops[current].destination;
@@ -33,9 +35,10 @@ public class RotatingStair : MonoBehaviour
     void Start()
     {
         parts = GetComponentsInChildren<Collider>();
+        rails = System.Array.FindAll(GetComponentsInChildren<MeshRenderer>(), r => r.name == "Rail");
         current = startStop;
         SetYaw(stops[current].yaw);
-        StartCoroutine(Cycle());
+        if (automatic) StartCoroutine(Cycle());
     }
 
     IEnumerator Cycle()
@@ -44,10 +47,36 @@ public class RotatingStair : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(waitTime);
-            yield return Shake();
-            current = (current + 1) % stops.Length;
-            yield return Turn(stops[current].yaw);
+            yield return Advance(0f);
         }
+    }
+
+    public void Highlight(bool on)
+    {
+        MaterialPropertyBlock tint = null;
+        if (on)
+        {
+            tint = new MaterialPropertyBlock();
+            tint.SetColor("_BaseColor", new Color(0.5f, 1.65f, 2.4f));
+        }
+        foreach (var rail in rails) rail.SetPropertyBlock(tint);
+    }
+
+    public bool TryCast(float impactDelay)
+    {
+        if (automatic || IsTurning || !isActiveAndEnabled) return false;
+        StartCoroutine(Advance(impactDelay));
+        return true;
+    }
+
+    IEnumerator Advance(float impactDelay)
+    {
+        IsTurning = true;
+        if (impactDelay > 0f) yield return new WaitForSeconds(impactDelay);
+        yield return Shake();
+        current = (current + 1) % stops.Length;
+        yield return Turn(stops[current].yaw);
+        IsTurning = false;
     }
 
     IEnumerator Shake()
@@ -67,7 +96,6 @@ public class RotatingStair : MonoBehaviour
 
     IEnumerator Turn(float targetYaw)
     {
-        IsTurning = true;
         float startYaw = yaw;
         float t = 0f;
         while (t < 1f)
@@ -78,7 +106,6 @@ public class RotatingStair : MonoBehaviour
         }
 
         SetYaw(targetYaw);
-        IsTurning = false;
         if (Riding()) Show("The staircase now leads to " + Destination + ".");
         else if (Waiting()) Show(title + " now leads to " + Destination + ".");
     }

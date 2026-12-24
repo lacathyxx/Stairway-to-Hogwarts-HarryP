@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 9ee8b288d25c4f0f2a2f3f76e027987c, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -11646,7 +11646,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: WASD move   Mouse look   E or click open doors   Space jump   Esc free cursor
+  m_Text: WASD move   Space jump   E door   1 wand   2 hand   Click cast   Esc cursor
 --- !u!222 &218916477
 CanvasRenderer:
   m_ObjectHideFlags: 0

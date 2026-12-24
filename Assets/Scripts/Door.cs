@@ -10,6 +10,7 @@ public class Door : MonoBehaviour
     public bool locked;
     [TextArea] public string message;
     public AudioSource sound;
+    public AudioClip hingeCreak;
     public HudMessage hud;
 
     bool open;
@@ -31,6 +32,7 @@ public class Door : MonoBehaviour
         }
 
         open = true;
+        if (sound && hingeCreak) sound.PlayOneShot(hingeCreak, 0.65f);
         StartCoroutine(Swing());
     }
 
