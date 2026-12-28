@@ -2,7 +2,7 @@
 
 A walkable 3D space in Unity, inspired by the moving staircases of a magic school castle.
 You walk through a dark entrance hall into a stair tower and try to reach the goal room.
-Use a wand to turn two staircases, explore their different landings and find a route up.
+Point your wand at the two staircases to turn them, explore their landings and find a route up.
 Stand on a stair as it turns to ride it to the next landing.
 
 ## Authors
@@ -20,14 +20,9 @@ If you ever fall out of the castle, you are put back at the entrance or in the t
 whichever is closer to where you last stood.
 
 ## Interaction
-**Turn a staircase.** Press 1 to draw the wand, aim at a moving staircase's steps or rails
-and left-click when the rails turn blue. Each cast moves it to the next stop. The lower
-staircase has three stops, the upper one two. They stay put until you cast again.
-You can cast from a landing or while riding. Press 2 to put the wand away.
-
-**Open a door.** Look at a door and press E (or click with empty hands). Some doors are locked: they
-rattle, a latch sound plays and a short message tells you why. The door to the trophy room on
-the top floor swings open, and reaching the trophy room behind it is the goal.
+The verb is activate. You always hold a wand: aim at a staircase and left click to cast a spell that
+turns it to its next stop. Look at a door in reach and press E to open it by hand; a locked door rattles
+and a short message tells you why. Reaching the trophy room is the goal.
 
 ## Interface
 The interface answers two questions: where am I, and what can I do?
@@ -35,12 +30,11 @@ The interface answers two questions: where am I, and what can I do?
   "Stair hall, level 2". While you ride a staircase it shows which one.
 - Goal line, below it: what you are looking for. Once you reach the trophy room it shows
   how long you took.
-- Crosshair in the middle: a small dot that grows and turns gold when you look at a door
-  you can open. The door itself lights up at the same time.
-- Hotbar, bottom centre: a gold border marks the selected slot. Hand starts empty.
-  With the wand equipped the crosshair gains a ring and the tip lights up in range.
-- Prompt under the crosshair: shows how to cast or open a door, or "Click to continue"
-  when the cursor is free.
+- Crosshair in the middle: a small dot with a ring. At a door in reach the dot grows and turns
+  gold and the door lights up. At a staircase it turns blue, the railing lights up and the wand
+  tip starts to glow.
+- Prompt under the crosshair: "[E] Activate door" or "[Left click] Activate staircase",
+  "Staircase moving..." while it turns, or "Click to continue" when the cursor is free.
 - Messages at the bottom: what just happened, for example a locked door, a staircase that
   starts to move or where it now leads.
 - Controls, bottom left: a short reminder of the keys.
@@ -51,9 +45,8 @@ The interface answers two questions: where am I, and what can I do?
 | Move / air strafe | W A S D |
 | Jump / bunny hop | Tap / hold Space |
 | Look around | Mouse |
-| Equip wand / select empty hand | 1 / 2 (mouse wheel switches slots) |
-| Rotate a staircase | Left click with the wand equipped |
-| Open a door | E, or left click with empty hands |
+| Activate a staircase | Left click |
+| Activate a door | E |
 | Release the cursor | Esc |
 | Capture the cursor again | Left click |
 
@@ -79,8 +72,8 @@ The gray masonry adapts [Bricks113A](https://ambientcg.com/view?id=Bricks113A); 
 ## Use of generative AI
 We used Claude (by Anthropic) to plan the floor-plan sketches, explain the Unity setup,
 write helper and editor scripts (in `Assets/Scripts`), and convert and optimise the 3D models.
-It also helped us build and test the turning staircases and the door interaction and find the
-free sound effects listed in the credits.
+It also helped us build and test the turning staircases and the door interaction, find the
+free sound effects listed in the credits, and combine the wand and the doors into one verb.
 We used ChatGPT (OpenAI) to plan, implement and test the wand, its HUD and the manual staircase controls, and to create the two-slot hotbar, surface finishes, night sky and door creak.
 
 ## Links

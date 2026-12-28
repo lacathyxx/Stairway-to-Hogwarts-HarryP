@@ -1,17 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Draw both slots and the brief spell effect on the existing screen-space canvas.
+// Draw the aiming ring and the brief spell effect on the existing screen-space canvas.
 [RequireComponent(typeof(CanvasRenderer))]
 public class WandHud : Graphic
 {
     public static readonly Color Magic = new Color(0.55f, 0.88f, 1f);
-    static readonly Color Gold = new Color(1f, 0.81f, 0.44f);
     PlayerInteractor player;
-    static readonly Color Inactive = new Color(0.64f, 0.59f, 0.49f);
-    bool selected;
 
-    public void Initialize(PlayerInteractor owner, Font font)
+    public void Initialize(PlayerInteractor owner)
     {
         player = owner;
         raycastTarget = false;
@@ -19,54 +16,19 @@ public class WandHud : Graphic
         rectTransform.anchorMax = Vector2.one;
         rectTransform.sizeDelta = Vector2.zero;
         rectTransform.anchoredPosition = Vector2.zero;
-        Label("1", font, new Vector2(-74, 38));
-        Label("2", font, new Vector2(20, 38));
-        Label("Hand", font, new Vector2(47, 66));
-    }
-
-    void Label(string value, Font font, Vector2 position)
-    {
-        var label = new GameObject(value, typeof(RectTransform)).AddComponent<Text>();
-        label.transform.SetParent(transform, false);
-        label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0.5f, 0);
-        label.rectTransform.anchoredPosition = position;
-        label.font = font;
-        label.fontSize = 20;
-        label.alignment = TextAnchor.MiddleCenter;
-        label.color = Gold;
-        label.text = value;
-        label.raycastTarget = false;
-        label.rectTransform.sizeDelta = new Vector2(76, 28);
     }
 
     void LateUpdate()
     {
-        if (selected || player.Equipped) SetVerticesDirty();
-        selected = player.Equipped;
-    }
-
-    static void Slot(VertexHelper vh, Vector2 center, bool active)
-    {
-        Line(vh, center + Vector2.left * 42, center + Vector2.right * 42, 84, active ? Gold : Inactive);
-        Color fill = active ? new Color(0.18f, 0.13f, 0.08f, 0.96f) : new Color(0.035f, 0.045f, 0.08f, 0.94f);
-        Line(vh, center + Vector2.left * 39, center + Vector2.right * 39, 78, fill);
+        SetVerticesDirty();
     }
 
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear();
         if (!player) return;
-        Vector2 slot = new Vector2(-47, rectTransform.rect.yMin + 63);
-        Slot(vh, slot, selected);
-        Slot(vh, new Vector2(47, slot.y), !selected);
-        Color trim = selected ? Gold : Inactive;
-        Vector2 tilt = new Vector2(0.6f, 0.8f);
-        Line(vh, slot - tilt * 25, slot - tilt * 9, 7, trim);
-        Line(vh, slot - tilt * 9, slot + tilt * 23, 3, trim);
-        Star(vh, slot + tilt * 24, 10, selected ? Magic : trim);
-
         WandView wand = player.Wand;
-        if (!selected || !wand) return;
+        if (!wand) return;
         float age = wand.CastAge;
         bool aimed = player.Stair && !player.Stair.IsTurning;
         Color ring = aimed ? Magic : new Color(0.75f, 0.86f, 1f, 0.45f);

@@ -11646,7 +11646,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: WASD move   Space jump   E door   1 wand   2 hand   Click cast   Esc cursor
+  m_Text: WASD move   Mouse look   Space jump   Left click activate stair   E activate door   Esc cursor
 --- !u!222 &218916477
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -34815,6 +34815,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   cameraTransform: {fileID: 961739753}
   reach: 2.5
+  spellRange: 20
 --- !u!114 &633165775
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95722,6 +95723,7 @@ MonoBehaviour:
   - destination: the trophy room door
     yaw: 83.1
   startStop: 0
+  automatic: 0
   startDelay: 8
   waitTime: 7
   warningTime: 1
@@ -123790,6 +123792,7 @@ MonoBehaviour:
   - destination: the west landing and the second staircase
     yaw: 0
   startStop: 0
+  automatic: 0
   startDelay: 3
   waitTime: 7
   warningTime: 1

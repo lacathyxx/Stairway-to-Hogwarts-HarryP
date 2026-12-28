@@ -24,9 +24,9 @@ public class HudInterface : MonoBehaviour
         block = new MaterialPropertyBlock();
         goal.text = goalText;
         area.text = "";
-        var hotbar = new GameObject("Hotbar", typeof(RectTransform)).AddComponent<WandHud>();
-        hotbar.transform.SetParent(transform, false);
-        hotbar.Initialize(player, prompt.font);
+        var effects = new GameObject("WandEffects", typeof(RectTransform)).AddComponent<WandHud>();
+        effects.transform.SetParent(transform, false);
+        effects.Initialize(player);
     }
 
     void LateUpdate()
@@ -35,7 +35,7 @@ public class HudInterface : MonoBehaviour
         SetHighlight(target);
 
         var stair = player.Stair;
-        var aimed = stair && player.Equipped && !stair.IsTurning ? stair : null;
+        var aimed = stair && !stair.IsTurning ? stair : null;
         if (highlightedStair != aimed)
         {
             if (highlightedStair) highlightedStair.Highlight(false);
@@ -46,9 +46,9 @@ public class HudInterface : MonoBehaviour
         crosshair.color = target ? new Color(1f, 0.85f, 0.5f) : aimed ? WandHud.Magic : new Color(1f, 1f, 1f, 0.8f);
 
         if (Cursor.lockState != CursorLockMode.Locked) prompt.text = "Click to continue";
-        else if (target) prompt.text = "[E] Open door";
-        else if (!stair || !player.Equipped) prompt.text = "";
-        else prompt.text = stair.IsTurning ? "Staircase moving..." : "[LMB] Rotate staircase";
+        else if (target) prompt.text = "[E] Activate door";
+        else if (!stair) prompt.text = "";
+        else prompt.text = stair.IsTurning ? "Staircase moving..." : "[Left click] Activate staircase";
 
         RotatingStair ride = player.Ride;
         if (ride) area.text = ride.title;

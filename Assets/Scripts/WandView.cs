@@ -13,7 +13,6 @@ public class WandView : MonoBehaviour
     public Camera View { get; private set; }
 
     CharacterController controller;
-    PlayerInteractor player;
     MeshRenderer model;
     Mesh mesh;
     Material material;
@@ -25,7 +24,6 @@ public class WandView : MonoBehaviour
     {
         View = view;
         controller = owner;
-        player = owner.GetComponent<PlayerInteractor>();
         transform.SetParent(view.transform, false);
         mesh = BuildWand();
         gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
@@ -34,7 +32,6 @@ public class WandView : MonoBehaviour
         model.sharedMaterial = material;
         model.shadowCastingMode = ShadowCastingMode.Off;
         model.receiveShadows = false;
-        model.enabled = false;
     }
 
     public void Cast(Vector3 point)
@@ -45,13 +42,6 @@ public class WandView : MonoBehaviour
 
     void LateUpdate()
     {
-        model.enabled = player.Equipped;
-        if (!player.Equipped)
-        {
-            draw = 0f;
-            lastCast = float.NegativeInfinity;
-            return;
-        }
         draw = Mathf.MoveTowards(draw, 1f, Time.deltaTime * 5f);
 
         float speed = controller.isGrounded ? Mathf.Clamp01(controller.velocity.magnitude / 4f) : 0f;
